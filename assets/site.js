@@ -54,7 +54,7 @@ if (button && navigation) {
 
 const downloadCounters = document.querySelectorAll('[data-download-count]');
 if (downloadCounters.length) {
-  fetch('https://api.deepamc.app/api/v1/downloads/stats')
+  fetch('https://api.deepamc.app/api/v1/downloads/stats/versions', { cache: 'no-store' })
     .then((response) => {
       if (!response.ok) throw new Error('Statistiques indisponibles');
       return response.json();
@@ -62,7 +62,11 @@ if (downloadCounters.length) {
     .then((stats) => {
       const formatter = new Intl.NumberFormat('fr-FR');
       downloadCounters.forEach((element) => {
-        const value = Number(stats[element.dataset.downloadCount] || 0);
+        const value = Number(stats[element.dataset.downloadCount] ?? NaN);
+        if (!Number.isSafeInteger(value) || value < 0) {
+          element.textContent = 'Nombre de téléchargements momentanément indisponible';
+          return;
+        }
         element.textContent = `${formatter.format(value)} téléchargement${value === 1 ? '' : 's'} enregistré${value === 1 ? '' : 's'}`;
       });
     })
