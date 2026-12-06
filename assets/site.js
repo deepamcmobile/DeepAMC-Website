@@ -60,6 +60,13 @@ if (downloadCounters.length) {
       return response.json();
     })
     .then((stats) => {
+      document.querySelectorAll('[data-counted-download]').forEach((link) => {
+        const artifact = link.dataset.countedDownload;
+        if (Object.hasOwn(stats, artifact)) {
+          link.href = 'https://api.deepamc.app/api/v1/downloads/' + encodeURIComponent(artifact);
+          link.removeAttribute('download');
+        }
+      });
       const formatter = new Intl.NumberFormat('fr-FR');
       downloadCounters.forEach((element) => {
         const value = Number(stats[element.dataset.downloadCount] ?? NaN);

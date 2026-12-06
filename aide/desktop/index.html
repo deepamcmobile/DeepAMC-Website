@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://deepamc.app/aide/desktop/">
-  <meta name="description" content="Guide utilisateur de DeepAMC Desktop 0.2.0, de l’installation à l’annotation des copies dans AMC.">
-  <title>Guide utilisateur de DeepAMC Desktop 0.2.0</title>
+  <meta name="description" content="Guide utilisateur de DeepAMC Desktop 0.2.1, de l’installation à l’annotation des copies dans AMC.">
+  <title>Guide utilisateur de DeepAMC Desktop 0.2.1</title>
   <link rel="icon" href="/assets/deepamc-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -21,31 +21,35 @@
 <main id="contenu" class="page-main">
   <section class="page-heading">
     <p class="eyebrow">GUIDE UTILISATEUR</p>
-    <h1>DeepAMC Desktop 0.2.0</h1>
+    <h1>DeepAMC Desktop 0.2.1</h1>
     <p>Installez Desktop, préparez votre QCM et retrouvez dans AMC les résultats et les noms associés aux copies.</p>
-    <a class="button primary" href="/telechargements/#desktop-020">Télécharger DeepAMC Desktop</a>
+    <a class="button primary" href="/telechargements/#desktop-021">Télécharger DeepAMC Desktop</a>
     <a class="button secondary" href="/aide/">Voir le parcours Mobile et Desktop</a>
   </section>
   <article class="legal-content">
 <h2 id="installer-deepamc-desktop-sous-windows">Installer DeepAMC Desktop sous Windows</h2>
-<p>Utilisez l’installateur natif <code>DeepAMC-Desktop-0.2.0-Windows-Native-Setup.exe</code> sur Windows 10 ou 11, en 64 bits. L’activation de la virtualisation et une connexion Internet sont nécessaires pour installer les composants Ubuntu. Sur Windows 10, l’ouverture des fenêtres AMC dépend aussi de la disponibilité de l’affichage graphique WSLg.</p>
+<p>Utilisez l’installateur natif <code>DeepAMC-Desktop-0.2.1-Windows-Native-Setup.exe</code> sur Windows 10 ou 11, en 64 bits. L’activation de la virtualisation et une connexion Internet sont nécessaires pour installer les composants Ubuntu. Sur Windows 10, l’ouverture des fenêtres AMC dépend aussi de la disponibilité de l’affichage graphique WSLg.</p>
 <ol>
-<li>Lancez l’installateur. Si Windows demande une autorisation administrateur pour activer WSL, validez-la.</li>
+<li>Lancez l’installateur. Il configure WSL, installe Ubuntu 22.04 si nécessaire et prépare AMC 1.7. Si Windows demande une autorisation administrateur pour activer WSL, validez-la.</li>
 <li>Si l’installateur demande un redémarrage, redémarrez Windows puis reconnectez-vous au même compte. La configuration reprend à l’ouverture de session.</li>
 <li>Ouvrez <strong>DeepAMC Desktop</strong> depuis le menu Démarrer. DeepAMC s’exécute sous Windows et <strong>Auto Multiple Choice (AMC) 1.7</strong> s’exécute dans <strong>Ubuntu 22.04</strong> via WSL.</li>
 <li>Si la configuration est interrompue, lancez <strong>Configurer AMC</strong> depuis le menu Démarrer. Le journal se trouve dans <code>%LOCALAPPDATA%\DeepAMC\configuration-amc.log</code>.</li>
 </ol>
-<p>Pour mettre à jour une installation Windows portant déjà le numéro 0.2.0, fermez DeepAMC Desktop avant de lancer le nouvel installateur.</p>
+<p>Pour mettre à jour une installation Windows portant le numéro 0.2.0, fermez DeepAMC Desktop avant de lancer le nouvel installateur.</p>
+<h2 id="installer-sous-linux">Installer sous Linux</h2>
+<p>Dans le dossier contenant le paquet téléchargé, exécutez <code>sudo apt install ./deepamc-desktop_0.2.1_all.deb</code>. Utilisez AMC 1.7 pour l’export et l’import des résultats.</p>
+<h2 id="utiliser-la-fenetre-windows">Utiliser la fenêtre Windows</h2>
+<p>Le menu latéral donne accès à <strong>Accueil</strong>, <strong>Préparer un sujet</strong>, <strong>Exporter vers Mobile</strong>, <strong>Importer les résultats</strong> et <strong>Compte et licence</strong>. Le bouton près du logo replie le menu. Le bouton de thème change aussi la barre de titre. Les sélecteurs de fichiers s’ouvrent dans Windows et <strong>Ouvrir dans AMC</strong> lance AMC dans Ubuntu.</p>
 <h2 id="preparer-un-sujet-qcm">Préparer un sujet QCM</h2>
 <ol>
 <li>Dans <strong>Compte et licence</strong>, connectez-vous sur l’ordinateur associé à votre compte. L’éditeur de QCM est inclus dans les <a href="/tarifs/#comparison-title">offres DeepAMC</a>.</li>
 <li>Ouvrez <strong>Préparer un sujet QCM</strong>. Adaptez les exemples du modèle à votre épreuve. Indiquez le nombre de chiffres de l’INE demandé sur la copie, ou saisissez <code>0</code> pour retirer la grille.</li>
 <li>Dans <strong>En-tête, logo et paramètres AMC</strong>, renseignez l’établissement, la filière, la matière, l’année et les autres informations de l’épreuve. Ajoutez au besoin le logo de l’établissement au format PNG, JPEG ou PDF. Pour une feuille de réponses séparée, choisissez si l’en-tête doit y être répété.</li>
 <li>Dans <strong>Barèmes et feuille de réponses</strong>, cliquez sur <strong>Aide</strong> près de chaque barème par défaut. Utilisez un point dans les décimales, par exemple <code>0.25</code>. La note maximale de l’en-tête est imprimée sur le sujet. Le calcul des notes dépend des barèmes.</li>
-<li>Cliquez sur <strong>Nouvelle question</strong>. Ajoutez au moins deux choix et marquez les bonnes réponses. Pour une question simple, marquez une seule bonne réponse. Les commandes <strong>Image</strong>, <strong>Formule LaTeX</strong> et <strong>Code / algorithme</strong> insèrent du contenu dans l’énoncé. Les images ajoutées peuvent être prévisualisées, remplacées ou retirées.</li>
-<li>Dans la liste, sélectionnez une question pour la consulter en <strong>lecture seule</strong>. Cliquez sur <strong>Modifier la question</strong> pour éditer ses champs, puis sur <strong>Valider la question</strong> pour appliquer les changements.</li>
+<li>Cliquez sur <strong>Nouvelle question</strong>. Ajoutez au moins deux choix et marquez les bonnes réponses. Pour une question simple, marquez une seule bonne réponse. Les commandes <strong>Ajouter une image</strong>, <strong>Formule LaTeX</strong> et <strong>Code / algorithme</strong> insèrent du contenu dans l’énoncé. Les images ajoutées peuvent être prévisualisées, remplacées ou retirées.</li>
+<li>Dans la liste, sélectionnez une question pour la consulter en <strong>lecture seule</strong>. Cliquez sur <strong>Modifier</strong> pour éditer ses champs, puis sur <strong>Valider</strong> pour appliquer les changements.</li>
 <li>Cliquez sur <strong>Enregistrer</strong> ou utilisez <code>Ctrl+S</code>. Au premier enregistrement, choisissez le dossier parent. Sous Windows, sélectionnez <strong>Dossiers Windows</strong> ou la distribution Ubuntu proposée, puis cliquez sur <strong>Parcourir…</strong>. Pour faire une copie du sujet avec son logo et ses images, utilisez <strong>Enregistrer sous…</strong> et donnez un nom au nouveau dossier.</li>
-<li>Pour reprendre le travail plus tard, cliquez sur <strong>Ouvrir un sujet DeepAMC</strong> et choisissez le fichier <code>deepamc-subject.json</code>. Pour compiler le sujet, cliquez sur <strong>Ouvrir dans AMC</strong>. Dans <strong>Préparation</strong> (<em>Preparation</em>), mettez à jour les documents et faites la détection des mises en page. Contrôlez le PDF et la feuille de réponses avant l’impression.</li>
+<li>Pour reprendre le travail plus tard, cliquez sur <strong>Ouvrir un sujet</strong> et choisissez le fichier <code>deepamc-subject.json</code>. Pour compiler le sujet, cliquez sur <strong>Ouvrir dans AMC</strong>. Dans <strong>Préparation</strong> (<em>Preparation</em>), mettez à jour les documents et faites la détection des mises en page. Contrôlez le PDF et la feuille de réponses avant l’impression.</li>
 </ol>
 <p>L’éditeur génère la source <code>sujet.txt</code> au format <strong>AMC-TXT</strong>. Vous pouvez aussi créer un sujet <strong>LaTeX</strong> directement dans AMC et utiliser le même parcours d’export une fois le projet compilé. Le bouton <strong>Lancer AMC</strong> est accessible depuis l’accueil.</p>
 <h2 id="exporter-un-projet-amc-vers-deepamc-mobile">Exporter un projet AMC vers DeepAMC Mobile</h2>
@@ -71,6 +75,7 @@
 <li>Si <strong>Look</strong> signale une erreur avec Nautilus sous WSL, ouvrez directement le dossier <code>cr/corrections/pdf/</code> depuis l’Explorateur Windows. L’erreur d’ouverture du dossier peut survenir après la génération du PDF.</li>
 </ul>
 <h2 id="compte-et-licence">Compte et licence</h2>
+<p>Depuis cet écran, vous pouvez vous connecter, créer un compte ou demander un lien de réinitialisation. Une fois connecté, l’onglet <strong>Licence</strong> permet d’actualiser votre licence, de rejoindre ou gérer une équipe et de choisir une offre. Les onglets <strong>Appareils</strong>, <strong>Paiements</strong> et <strong>Profil et sécurité</strong> donnent accès aux fonctions correspondantes.</p>
 <p>Le menu de navigation comprend un espace <strong>Compte et licence</strong>, commun à Mobile et Desktop. Le backend de production <code>https://api.deepamc.app</code> est configuré par défaut. Desktop ne contacte jamais le prestataire de paiement directement et ne contient aucune clé de paiement.</p>
 <p>La consultation et le diagnostic des projets existants restent accessibles hors connexion. Une licence active sur cet ordinateur permet d’utiliser l’éditeur, d’exporter un projet AMC vers Mobile et de réimporter les résultats dans AMC. Desktop vérifie ces droits via un jeton de licence signé pour l’ordinateur et utilisable hors ligne jusqu’à sa date d’expiration. Dans l’éditeur, la licence est vérifiée à l’ouverture et à l’enregistrement. En cas de refus pendant l’édition, la saisie reste à l’écran.</p>
 <p>Lorsque l’interface est ouverte, Desktop surveille silencieusement la route réseau locale, sans interroger continuellement le backend. La licence est actualisée au démarrage si Internet est disponible et à chaque retour de connexion. Une indisponibilité transitoire conserve le dernier droit hors ligne valide : trois tentatives rapprochées sont effectuées, puis les nouvelles tentatives passent à un intervalle de cinq minutes.</p>
